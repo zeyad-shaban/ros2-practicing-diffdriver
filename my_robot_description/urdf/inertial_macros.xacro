@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="box_inertial" params="lx ly lz mass o_xyz o_rpy">
+        <inertial>
+            <origin xyz="${o_xyz}" rpy="${o_rpy}" />
+            <mass value="${mass}" />
+            <inertia ixx="${1/12 * mass * (ly**2 + lz**2)}" ixy="0" ixz="0"
+                iyy="${1/12 * mass * (lx**2 + lz**2)}" iyz="0"
+                izz="${1/12 * mass * (lx**2 + ly**2)}" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="cylinder_inertial" params="m r length o_xyz o_rpy">
+        <inertial>
+            <origin xyz="${o_xyz}" rpy="${o_rpy}" />
+            <mass value="${m}" />
+            <inertia ixx="${m/12 * (3*r**2 + length**2)}" ixy="0" ixz="0"
+                iyy="${m/12 * (3 * r**2 + length**2)}" iyz="0" izz="${m/2 * r**2}" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="sphere_inertial" params="m r o_xyz o_rpy">
+        <inertial>
+            <origin xyz="${o_xyz}" rpy="${o_rpy}" />
+            <mass value="${m}" />
+            <inertia ixx="${2/5 * m * r**2}" ixy="0.0" ixz="0.0" iyy="${2/5 * m * r**2}" iyz="0.0"
+                izz="${2/5 * m * r**2}" />
+        </inertial>
+    </xacro:macro>
+
+</robot>

@@ -1,0 +1,27 @@
+{
+    "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+    "ROS2.distro": "jazzy",
+    "python.autoComplete.extraPaths": [
+        "/home/zeyadcode/ros2_ws/install/turtle_eater_interface/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/turtle_eater",
+        "/home/zeyadcode/ros2_ws/install/turtle_eater/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/my_pkg_py",
+        "/home/zeyadcode/ros2_ws/install/my_pkg_py/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/install/my_robot_interface/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/my_robot_bringup",
+        "/home/zeyadcode/ros2_ws/install/my_robot_bringup/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/zeyadcode/ros2_ws/install/turtle_eater_interface/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/turtle_eater",
+        "/home/zeyadcode/ros2_ws/install/turtle_eater/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/my_pkg_py",
+        "/home/zeyadcode/ros2_ws/install/my_pkg_py/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/install/my_robot_interface/lib/python3.12/site-packages",
+        "/home/zeyadcode/ros2_ws/build/my_robot_bringup",
+        "/home/zeyadcode/ros2_ws/install/my_robot_bringup/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "cmake.sourceDirectory": "/home/zeyadcode/ros2_ws/src/my_robot_bringup"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- <xacro:property name="robot_path" value="package://my_robot_description/urdf/" /> -->
+    <xacro:property name="robot_path" value="" />
+    <xacro:include filename="${robot_path}materials.xacro" />
+    <xacro:include filename="${robot_path}inertial_macros.xacro" />
+    
+    <xacro:include filename="${robot_path}robot_core/robot_core.xacro" />
+    <xacro:include filename="${robot_path}sensors/camera.xacro" />
+    
+    <xacro:include filename="${robot_path}gazebo_control.xacro" />
+</robot>

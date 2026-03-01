@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- Constants -->
+    <xacro:property name="base_lx" value="0.7" />
+    <xacro:property name="base_ly" value="0.25" />
+    <xacro:property name="base_lz" value="0.1" />
+    <xacro:property name="base_mass" value="0.5" />
+
+    <xacro:property name="wheel_rad" value="0.1" />
+    <xacro:property name="wheel_len" value="0.05" />
+    <xacro:property name="wheel_mass" value="0.09" />
+
+    <xacro:property name="caster_rad" value="0.02" />
+    <xacro:property name="caster_mass" value="0.001" />
+    <!-- End Constants -->
+
+    <!-- Macros -->
+    <xacro:macro name="wheel_link" params="prefix mult">
+        <link name="${prefix}_wheel">
+            <visual>
+                <geometry>
+                    <cylinder radius="${wheel_rad}" length="${wheel_len}" />
+                </geometry>
+                <origin xyz="0 ${mult * wheel_rad / 2} 0" rpy="${pi / 2} 0 0" />
+                <material name="black" />
+            </visual>
+
+            <collision>
+                <geometry>
+                    <cylinder radius="${wheel_rad}" length="${wheel_len}" />
+                </geometry>
+                <origin xyz="0 ${mult * wheel_len / 2} 0" rpy="${pi / 2} 0 0" />
+            </collision>
+
+            <xacro:cylinder_inertial m="${wheel_mass}" r="${wheel_rad}" length="${wheel_len}"
+                o_xyz="0 ${mult * wheel_rad / 2} 0" o_rpy="${pi / 2} 0 0" />
+        </link>
+
+        <joint name="base_${prefix}_wheel_joint" type="continuous">
+            <axis xyz="0 1 0" />
+            <parent link="base_link" />
+            <child link="${prefix}_wheel" />
+            <origin xyz="-${base_lx * 0.25} ${mult * base_ly / 2} 0"
+                rpy="0 0 0" />
+        </joint>
+    </xacro:macro>
+    <!-- End Macros -->
+
+    <link name="base_footprint">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+    </link>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="${base_lx} ${base_ly} ${base_lz}" />
+            </geometry>
+            <origin xyz="0 0 ${base_lz/2}" rpy="0 0 0" />
+            <material name="green" />
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size="${base_lx} ${base_ly} ${base_lz}" />
+            </geometry>
+            <origin xyz="0 0 0.05" rpy="0 0 0" />
+        </collision>
+
+        <xacro:box_inertial lx="${base_lx}" ly="${base_ly}" lz="${base_lz}" mass="${base_mass}"
+            o_xyz="0 0 0.05" o_rpy="0 0 0" />
+    </link>
+
+    <joint name="footprint_link_joint" type='fixed'>
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0.0 0.0 ${wheel_rad}" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <!-- Wheels -->
+    <xacro:wheel_link prefix="left" mult="1" />
+    <xacro:wheel_link prefix="right" mult="-1" />
+
+    <!-- Caster Wheel -->
+    <link name="caster_wheel_link">
+        <visual>
+            <geometry>
+                <sphere radius="${caster_rad}" />
+            </geometry>
+            <origin xyz="0 0 -${caster_rad}" rpy="0 0 0" />
+            <material name="red" />
+        </visual>
+
+        <collision>
+            <geometry>
+                <sphere radius="${caster_rad}" />
+            </geometry>
+            <origin xyz="0 0 -${caster_rad}" rpy="0 0 0" />
+        </collision>
+
+        <xacro:sphere_inertial m="${caster_mass}" r="${caster_rad}" o_xyz="0 0 -${caster_rad}"
+            o_rpy="0 0 0" />
+    </link>
+
+    <joint name="base_caster_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="caster_wheel_link" />
+        <origin xyz="${base_lx * 0.3} 0 0" rpy="0 0 0" />
+    </joint>
+</robot>
